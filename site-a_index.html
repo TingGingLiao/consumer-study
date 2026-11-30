@@ -9,21 +9,25 @@
     .spinner { width: 36px; height: 36px; border: 4px solid #e2e8f0; border-top: 4px solid #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   </style>
+</head>
+<body>
+  <div class="spinner"></div>
+  <p>正在為您載入問卷，請稍候...</p>
+  <p id="debug-link" style="font-size: 12px; color: #94a3b8; margin-top: 8px;"></p>
+
   <script>
     (function() {
-      // 🌟 Part 1 權重調整：壓低第 1 份(47份)，集中加強後面三份(37/41/43份)
+      // 🌟 請務必確認以下 4 個檔名與 GitHub 倉庫完全一致
       const weightedSurveys = [
-        { url: "https://tinggingliao.github.io/consumer-study/part1_high_90.html", weight: 10 }, // 第1份：高單價 + 高運費 (47份 -> 10%)
-        { url: "https://tinggingliao.github.io/consumer-study/part1_low_45.html",  weight: 40 }, // 第2份：低單價 + 低運費 (37份 -> 40%)
-        { url: "https://tinggingliao.github.io/consumer-study/part1_high_45.html", weight: 28 }, // 第3份：高單價 + 低運費 (41份 -> 28%)
-        { url: "https://tinggingliao.github.io/consumer-study/part1_low_90.html",  weight: 22 }  // 第4份：低單價 + 高運費 (43份 -> 22%)
+        { url: "https://tinggingliao.github.io/consumer-study/part1_high_90.html", weight: 10 }, // 第1份：高單價 + 高運費
+        { url: "https://tinggingliao.github.io/consumer-study/part1_low_45.html",  weight: 40 }, // 第2份：低單價 + 低運費
+        { url: "https://tinggingliao.github.io/consumer-study/part1_high_45.html", weight: 28 }, // 第3份：高單價 + 低運費
+        { url: "https://tinggingliao.github.io/consumer-study/part1_low_90.html",  weight: 22 }  // 第4份：低單價 + 高運費
       ];
 
-      // 依權重隨機抽取網址的函式
       function getWeightedRandomUrl() {
         const totalWeight = weightedSurveys.reduce((sum, item) => sum + item.weight, 0);
         let randomNum = Math.random() * totalWeight;
-        
         for (let i = 0; i < weightedSurveys.length; i++) {
           if (randomNum < weightedSurveys[i].weight) {
             return weightedSurveys[i].url;
@@ -34,11 +38,24 @@
       }
 
       const validUrls = weightedSurveys.map(item => item.url);
-      const STORAGE_KEY = "assigned_survey_site_A";
+      const STORAGE_KEY = "assigned_survey_site_A_v2";
       let targetUrl = null;
 
       try {
         targetUrl = localStorage.getItem(STORAGE_KEY);
         if (!targetUrl || !validUrls.includes(targetUrl)) {
           targetUrl = getWeightedRandomUrl();
-          localStorage.setItem(STORAGE_KEY, targetUrl
+          localStorage.setItem(STORAGE_KEY, targetUrl);
+        }
+      } catch (e) {
+        targetUrl = getWeightedRandomUrl();
+      }
+
+      if (targetUrl) {
+        document.getElementById("debug-link").textContent = "目標頁面：" + targetUrl;
+        window.location.replace(targetUrl);
+      }
+    })();
+  </script>
+</body>
+</html>
