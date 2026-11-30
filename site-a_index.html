@@ -11,12 +11,12 @@
   </style>
   <script>
     (function() {
-      // 🌟 四組皆持續收件，提高低運費組權重以平衡數量並累積樣本（35 : 35 : 15 : 15）
+      // 🌟 Part 1 權重調整：壓低第 1 份(47份)，集中加強後面三份(37/41/43份)
       const weightedSurveys = [
-        { url: "https://tinggingliao.github.io/consumer-study/part1_high_45.html", weight: 35 }, // 高單價 + 低運費 (加強補齊)
-        { url: "https://tinggingliao.github.io/consumer-study/part1_low_45.html",  weight: 35 }, // 低單價 + 低運費 (加強補齊)
-        { url: "https://tinggingliao.github.io/consumer-study/part1_high_90.html", weight: 15 }, // 高單價 + 高運費 (低速持續收件)
-        { url: "https://tinggingliao.github.io/consumer-study/part1_low_90.html",  weight: 15 }  // 低單價 + 高運費 (低速持續收件)
+        { url: "https://tinggingliao.github.io/consumer-study/part1_high_90.html", weight: 10 }, // 第1份：高單價 + 高運費 (47份 -> 10%)
+        { url: "https://tinggingliao.github.io/consumer-study/part1_low_45.html",  weight: 40 }, // 第2份：低單價 + 低運費 (37份 -> 40%)
+        { url: "https://tinggingliao.github.io/consumer-study/part1_high_45.html", weight: 28 }, // 第3份：高單價 + 低運費 (41份 -> 28%)
+        { url: "https://tinggingliao.github.io/consumer-study/part1_low_90.html",  weight: 22 }  // 第4份：低單價 + 高運費 (43份 -> 22%)
       ];
 
       // 依權重隨機抽取網址的函式
@@ -41,20 +41,4 @@
         targetUrl = localStorage.getItem(STORAGE_KEY);
         if (!targetUrl || !validUrls.includes(targetUrl)) {
           targetUrl = getWeightedRandomUrl();
-          localStorage.setItem(STORAGE_KEY, targetUrl);
-        }
-      } catch (e) {
-        targetUrl = getWeightedRandomUrl();
-      }
-
-      if (targetUrl) {
-        window.location.replace(targetUrl);
-      }
-    })();
-  </script>
-</head>
-<body>
-  <div class="spinner"></div>
-  <p>正在為您載入問卷，請稍候...</p>
-</body>
-</html>
+          localStorage.setItem(STORAGE_KEY, targetUrl
