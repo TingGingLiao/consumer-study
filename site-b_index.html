@@ -19,10 +19,10 @@
     (function() {
       // 🌟 Part 2 權重更新：明示低運費(47份)壓至5%，其餘三組均分剩餘95%
       const weightedSurveys = [
-        { url: "https://tinggingliao.github.io/consumer-study/part2_salient_45.html", weight: 5 },  // 明示折扣 + 低運費 (47份 -> 5%)
-        { url: "https://tinggingliao.github.io/consumer-study/part2_salient_90.html", weight: 32 }, // 明示折扣 + 高運費 (32%)
-        { url: "https://tinggingliao.github.io/consumer-study/part2_obscure_90.html", weight: 32 }, // 暗示折扣 + 高運費 (32%)
-        { url: "https://tinggingliao.github.io/consumer-study/part2_obscure_45.html", weight: 31 }  // 暗示折扣 + 低運費 (31%)
+        { url: "https://tinggingliao.github.io/consumer-study/part2_salient_45.html", weight: 15 },  // 明示折扣 + 低運費 (47份 -> 5%)
+        { url: "https://tinggingliao.github.io/consumer-study/part2_salient_90.html", weight: 35 }, // 明示折扣 + 高運費 (32%)
+        { url: "https://tinggingliao.github.io/consumer-study/part2_obscure_90.html", weight: 15 }, // 暗示折扣 + 高運費 (32%)
+        { url: "https://tinggingliao.github.io/consumer-study/part2_obscure_45.html", weight: 35 }  // 暗示折扣 + 低運費 (31%)
       ];
 
       function getWeightedRandomUrl() {
